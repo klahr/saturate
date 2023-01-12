@@ -33,6 +33,8 @@ void da_init_tissue_model(struct tissue_model* tm, double height_above_sea_level
 		tm->compartments[i].helium = 0.0;
 		tm->compartments[i].nitrogen = 0.7902 * (ATM - WATER_VAPOR_PRESSURE);
 		tm->compartments[i].nitrogen_half_time = nitrogen_half_times[i];
+		tm->compartments[i].nitrogen_a = 1.1696;
+		tm->compartments[i].nitrogen_b = 0.5578;
 		//tm->compartments[i].helium_half_time = helium_half_times[i];
 	}
 }

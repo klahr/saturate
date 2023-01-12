@@ -3,24 +3,12 @@
 #include <math.h>
 #include <constants.h>
 
-double da_get_pressure(double height_above_sea_level) {
-	return STP * pow(1.0 - 0.0000225577 * height_above_sea_level, 5.25588) * 0.00001;
+double da_get_pressure_at_altitude(double altitude) {
+	return STP * pow(1.0 - 0.0000225577 * altitude, 5.25588) * 0.00001;
 }
 
 // TODO: Fix.
 double da_get_inert_gas_pressure(struct tissue* t, double depth, double descent_rate, double time_interval) {
-	/*const double P0 = t->nitrogen;
-	const double fN2 = 0.79; // TODO: Might change.
-	const double Pi0 = (depth - WATER_VAPOR_PRESSURE) * fN2;
-	const double R = descent_rate * fN2;
-	const double k = log(2.0) / t->nitrogen_half_time;
-	const double Pn = Pi0 + R*(time_interval - (1.0/k)) - (Pi0 - P0 - (R / k)) * pow(EULERS_NUMBER, -k*time_interval);
-
-	// TODO: Do also for helium.
-
-	return Pn;
-	*/
-
 	// depth is supposed to be in bar, and descent_rate in bar/min.
 	const double Pi = t->nitrogen;
 	const double Pabs = depth;
@@ -32,4 +20,21 @@ double da_get_inert_gas_pressure(struct tissue* t, double depth, double descent_
 	const double k = log(2.0) / Thl;
 
 	return Palv + R * (time_interval - 1.0 / k) - (Palv - Pi - R / k) * pow(EULERS_NUMBER, -k * time_interval);
+}
+
+double da_get_pressure_at_depth(double depth, double water_density) {
+	return da_get_pressure_at_altitude(0.0) + (water_density * STANDARD_GRAVITY * depth * 0.00001);
+}
+
+double da_get_depth_at_pressure(double pressure, double water_density) {
+	return (pressure - da_get_pressure_at_altitude(0.0)) / (water_density * STANDARD_GRAVITY * 0.00001);
+}
+
+double da_get_depth_of_ascent_ceiling(struct tissue* t) {
+	const double P = t->nitrogen;
+	const double A = t->nitrogen_a;
+	const double gf = 0.3;
+	const double B = t->nitrogen_b;
+
+	return (P - A * gf) / (gf / B + 1.0 - gf);
 }
