@@ -1,0 +1,12 @@
+#ifndef __DA_TISSUE_H__
+#define __DA_TISSUE_H__
+
+struct tissue
+{
+	double nitrogen;
+	double helium;
+	double nitrogen_half_time;
+	double helium_half_time;
+};
+
+#endif
