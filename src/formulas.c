@@ -30,11 +30,10 @@ double da_get_depth_at_pressure(double pressure, double water_density) {
 	return (pressure - da_get_pressure_at_altitude(0.0)) / (water_density * STANDARD_GRAVITY * 0.00001);
 }
 
-double da_get_depth_of_ascent_ceiling(struct tissue* t) {
+double da_get_depth_of_ascent_ceiling(struct tissue* t, double gradient_factor) {
 	const double P = t->nitrogen;
 	const double A = t->nitrogen_a;
-	const double gf = 0.3;
 	const double B = t->nitrogen_b;
 
-	return (P - A * gf) / (gf / B + 1.0 - gf);
+	return (P - A * gradient_factor) / (gradient_factor / B + 1.0 - gradient_factor);
 }
