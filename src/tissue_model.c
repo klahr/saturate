@@ -3,11 +3,11 @@
 #include <formulas.h>
 
 void da_init_tissue_model(struct tissue_model* tm, double height_above_sea_level) {
-	const double ATM = da_get_pressure(height_above_sea_level);
+	const double ATM = 1.0;//da_get_pressure(height_above_sea_level);
 
 	// TODO: Should these be in seconds?
 	const double nitrogen_half_times[] = {
-		240.0,
+		5.0,
 		480.0,
 		750.0,
 		1110.0,
@@ -31,7 +31,7 @@ void da_init_tissue_model(struct tissue_model* tm, double height_above_sea_level
 
 	for (int i = 0; i < 16; ++i) {
 		tm->compartments[i].helium = 0.0;
-		tm->compartments[i].nitrogen = 0.79 * (ATM - WATER_VAPOR);
+		tm->compartments[i].nitrogen = 0.7902 * (ATM - WATER_VAPOR_PRESSURE);
 		tm->compartments[i].nitrogen_half_time = nitrogen_half_times[i];
 		//tm->compartments[i].helium_half_time = helium_half_times[i];
 	}
