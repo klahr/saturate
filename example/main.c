@@ -2,11 +2,56 @@
 #include <formulas.h>
 #include <tissue_model.h>
 #include <constants.h>
+#include <dive.h>
 #include <math.h>
+
+void run() {
+	struct dive d;
+	da_init_dive(&d);
+
+	printf("start of dive\n");
+
+	char line[1024] = {0};
+	char command;
+	double args[4];
+
+	int run = 1;
+	while (run) {
+		printf("> ");
+		fgets(line, sizeof(line), stdin);
+		sscanf(line, "%c %f %f %f %f", &command, &args[0], &args[1], &args[2], &args[3]);
+		switch (command) {
+		case 'q':
+			run = 0;
+			break;
+		case 'd':
+			// Descent
+			for (int i = 0; i < 1/*16*/; ++i) {
+				d.body.compartments[i].nitrogen = da_get_inert_gas_pressure(&d.body.compartments[i], args[0], args[1], args[2]);
+			}
+			break;
+		case 'a':
+			// Ascent
+			break;
+		case 's':
+			// Stay
+			break;
+		case 'p':
+			// Print
+			break;
+		default:
+			printf("unknown command\n");
+		}
+
+		printf("\n");
+	}
+}
 
 int main() {
 	struct tissue_model tm;
 	da_init_tissue_model(&tm, 0);
+
+	run();
 
 	printf("    0 m: %f\n", da_get_pressure_at_altitude(0.0));
 	printf(" 1000 m: %f\n", da_get_pressure_at_altitude(1000.0));

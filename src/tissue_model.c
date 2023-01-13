@@ -3,7 +3,7 @@
 #include <formulas.h>
 
 void da_init_tissue_model(struct tissue_model* tm, double height_above_sea_level) {
-	const double ATM = 1.0;//da_get_pressure(height_above_sea_level);
+	const double ATM = da_get_pressure_at_altitude(height_above_sea_level);
 
 	// TODO: Should these be in seconds?
 	const double nitrogen_half_times[] = {
