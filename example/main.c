@@ -19,7 +19,7 @@ void run() {
 	while (run) {
 		printf("> ");
 		fgets(line, sizeof(line), stdin);
-		sscanf(line, "%c %f %f %f %f", &command, &args[0], &args[1], &args[2], &args[3]);
+		sscanf(line, "%c %lf %lf %lf %lf", &command, &args[0], &args[1], &args[2], &args[3]);
 		switch (command) {
 		case 'q':
 			run = 0;
@@ -42,7 +42,7 @@ void run() {
 		default:
 			printf("unknown command\n");
 		}
-
+		d.duration += 1.0;
 		printf("\n");
 	}
 }
@@ -51,7 +51,9 @@ int main() {
 	struct tissue_model tm;
 	da_init_tissue_model(&tm, 0);
 
-	run();
+	printf("air left: %f\n", da_get_gas_left_in_tank(5.0, 10.0, 200.0, 15.0, FRESH_WATER_DENSITY, 60.0));
+
+	//run();
 
 	printf("    0 m: %f\n", da_get_pressure_at_altitude(0.0));
 	printf(" 1000 m: %f\n", da_get_pressure_at_altitude(1000.0));

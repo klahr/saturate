@@ -37,3 +37,12 @@ double da_get_depth_of_ascent_ceiling(struct tissue* t, double gradient_factor) 
 
 	return (P - A * gradient_factor) / (gradient_factor / B + 1.0 - gradient_factor);
 }
+
+double da_get_gas_left_in_tank(double depth, double tank_size, double tank_pressure, double sac_rate, double water_density, double time_interval) {
+	const double pressure = da_get_pressure_at_depth(depth, water_density);
+	const double tank_gas_liters = tank_size * tank_pressure;
+	const double liters_consumed = time_interval * sac_rate * pressure;
+	const double left_in_tank = tank_gas_liters - liters_consumed;
+
+	return left_in_tank / tank_size;
+}
