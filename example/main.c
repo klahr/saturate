@@ -5,6 +5,8 @@
 #include <math.h>
 #include <unistd.h>
 
+// https://wrobell.dcmod.org/decotengu/model.html
+
 struct dive
 {
 	double duration;
@@ -69,10 +71,9 @@ void exec_dive(struct dive* d, const char* instructions[], int number_of_instruc
 		}
 
 		++duration;
-		printf("%d: c(0) %lf depth: %lf cealing: %lf\n", duration, d->body.compartments[0].nitrogen, d->depth, da_get_depth_of_ascent_ceiling(&d->body, 0.3));
+		printf("%d: c(0) %.2lf depth: %.2lf cealing: %.2lf stop at: %.0lf\n", duration, d->body.compartments[0].nitrogen, d->depth, da_get_depth_of_ascent_ceiling(&d->body, 0.3), da_get_first_decompression_stop_depth(&d->body, 0.3));
 		fflush(stdout);
 		usleep(0.005 * 1000000);
-		//sleep(1);
 	}
 }
 

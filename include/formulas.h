@@ -11,5 +11,6 @@ double da_get_depth_at_pressure(double pressure, double water_density);
 double da_get_depth_of_ascent_ceiling_of_tissue(struct tissue* t, double gradient_factor);
 double da_get_depth_of_ascent_ceiling(struct tissue_model* tm, double gradient_factor);
 double da_get_gas_pressure_left_in_tank(double depth, double tank_size, double tank_pressure, double sac_rate, double water_density, double time_interval);
+double da_get_first_decompression_stop_depth(struct tissue_model* tm, double gradient_factor);
 
 #endif

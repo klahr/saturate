@@ -58,3 +58,11 @@ double da_get_gas_pressure_left_in_tank(double depth, double tank_size, double t
 
 	return left_in_tank / tank_size;
 }
+
+double da_get_first_decompression_stop_depth(struct tissue_model* tm, double gradient_factor) {
+	const double ceiling = da_get_depth_of_ascent_ceiling(tm, gradient_factor);
+	if (ceiling > 0.0) {
+		return ceil(ceiling / 3.0) * 3.0;
+	}
+	return 3.0;
+}
