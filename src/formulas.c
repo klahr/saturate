@@ -1,18 +1,18 @@
 #include <formulas.h>
 #include <tissue.h>
-#include <math.h>
+#include <tissue_model.h>
 #include <constants.h>
+
+#include <math.h>
 
 double da_get_pressure_at_altitude(double altitude) {
 	return STP * pow(1.0 - 0.0000225577 * altitude, 5.25588) * 0.00001;
 }
 
-// TODO: Fix.
-double da_get_inert_gas_pressure(struct tissue* t, double depth, double descent_rate, double time_interval) {
-	// depth is supposed to be in bar, and descent_rate in bar/min.
+double da_get_inert_gas_pressure(struct tissue* t, double pressure_at_depth, double initial_inert_gas_partial_pressure, double descent_rate, double time_interval) {
 	const double Pi = t->nitrogen;
-	const double Pabs = depth;
-	const double Fgas = 0.68; // TODO
+	const double Pabs = pressure_at_depth;
+	const double Fgas = initial_inert_gas_partial_pressure;
 	const double Palv = Fgas * (Pabs -  WATER_VAPOR_PRESSURE);
 	const double Prate = descent_rate;
 	const double R = Fgas * Prate;
@@ -30,15 +30,27 @@ double da_get_depth_at_pressure(double pressure, double water_density) {
 	return (pressure - da_get_pressure_at_altitude(0.0)) / (water_density * STANDARD_GRAVITY * 0.00001);
 }
 
-double da_get_depth_of_ascent_ceiling(struct tissue* t, double gradient_factor) {
-	const double P = t->nitrogen;
-	const double A = t->nitrogen_a;
-	const double B = t->nitrogen_b;
+double da_get_depth_of_ascent_ceiling_of_tissue(struct tissue* t, double gradient_factor) {
+	const double P = t->nitrogen + t->helium;
+	const double A = (t->nitrogen * t->nitrogen_a + t->helium * t->helium_a) / P;
+	const double B = (t->nitrogen * t->nitrogen_b + t->helium * t->helium_b) / P;
 
 	return (P - A * gradient_factor) / (gradient_factor / B + 1.0 - gradient_factor);
 }
 
-double da_get_gas_left_in_tank(double depth, double tank_size, double tank_pressure, double sac_rate, double water_density, double time_interval) {
+double da_get_depth_of_ascent_ceiling(struct tissue_model* tm, double gradient_factor) {
+	double ceiling = 0.0;
+	for (int i = 0; i < 16; ++i) {
+		const double c = da_get_depth_of_ascent_ceiling_of_tissue(&tm->compartments[i], gradient_factor);
+		if (c > ceiling) {
+			ceiling = c;
+		}
+	}
+
+	return ceiling;
+}
+
+double da_get_gas_pressure_left_in_tank(double depth, double tank_size, double tank_pressure, double sac_rate, double water_density, double time_interval) {
 	const double pressure = da_get_pressure_at_depth(depth, water_density);
 	const double tank_gas_liters = tank_size * tank_pressure;
 	const double liters_consumed = time_interval * sac_rate * pressure;

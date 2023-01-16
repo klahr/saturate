@@ -6,9 +6,11 @@ struct tissue
 	double nitrogen;
 	double helium;
 	double nitrogen_half_time;
-	double helium_half_time;
 	double nitrogen_a;
 	double nitrogen_b;
+	double helium_half_time;
+	double helium_a;
+	double helium_b;
 };
 
 #endif

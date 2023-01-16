@@ -3,7 +3,6 @@ project (da C)
 
 add_library(${PROJECT_NAME} STATIC
   src/constants.c
-  src/dive.c
   src/formulas.c
   src/tissue_model.c
 )

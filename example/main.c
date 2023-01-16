@@ -2,82 +2,118 @@
 #include <formulas.h>
 #include <tissue_model.h>
 #include <constants.h>
-#include <dive.h>
 #include <math.h>
+#include <unistd.h>
 
-void run() {
-	struct dive d;
-	da_init_dive(&d);
+struct dive
+{
+	double duration;
+	struct tissue_model body;
+	double water_density;
+	double nitrogen_pressure;
+	double helium_pressure;
+	double tank_size;
+	double tank_pressure;
+	double depth;
+	double descent_rate;
+};
 
-	printf("start of dive\n");
+void init_dive(struct dive* d) {
+	d->duration = 0.0;
+	d->water_density = SALT_WATER_DENSITY;
+	d->nitrogen_pressure = 0.79;
+	d->helium_pressure = 0.0;
+	d->tank_size = 10.0;
+	d->tank_pressure = 200.0;
+	d->depth = 0.0;
+	d->descent_rate = 0.0;
+	da_init_tissue_model(&d->body, 0.0);
+}
 
-	char line[1024] = {0};
-	char command;
-	double args[4];
+void exec_dive(struct dive* d, const char* instructions[], int number_of_instructions) {
+	int duration = 0;
+	int current_instruction = 0;
+	struct
+	{
+		int time;
+		char action;
+		double a;
+		double b;
+		double c;
+	}line;
 
-	int run = 1;
-	while (run) {
-		printf("> ");
-		fgets(line, sizeof(line), stdin);
-		sscanf(line, "%c %lf %lf %lf %lf", &command, &args[0], &args[1], &args[2], &args[3]);
-		switch (command) {
-		case 'q':
-			run = 0;
+	while (1) {
+		if (current_instruction >= number_of_instructions) {
 			break;
-		case 'd':
-			// Descent
-			for (int i = 0; i < 1/*16*/; ++i) {
-				d.body.compartments[i].nitrogen = da_get_inert_gas_pressure(&d.body.compartments[i], args[0], args[1], args[2]);
-			}
-			break;
-		case 'a':
-			// Ascent
-			break;
-		case 's':
-			// Stay
-			break;
-		case 'p':
-			// Print
-			break;
-		default:
-			printf("unknown command\n");
 		}
-		d.duration += 1.0;
-		printf("\n");
+
+		sscanf(instructions[current_instruction], "%d %c %lf %lf %lf", &line.time, &line.action, &line.a, &line.b, &line.c);
+		if (line.time < duration) {
+			printf("doing: %s\n", instructions[current_instruction]);
+			if (line.action == 'd') {
+				d->descent_rate = line.a;
+			}
+			fflush(stdout);
+			++current_instruction;
+		}
+
+		d->depth += d->descent_rate / 60.0;
+		if (d->depth < 0.0) {
+			d->depth = 0.0;
+			d->descent_rate = 0.0;
+		}
+
+		for (int i = 0; i < 16; ++i) {
+			double P = da_get_inert_gas_pressure(&d->body.compartments[i], da_get_pressure_at_depth(d->depth, d->water_density), 0.68, d->descent_rate / 10.0, 1.0 / 60.0);
+			d->body.compartments[i].nitrogen = P;
+		}
+
+		++duration;
+		printf("%d: c(0) %lf depth: %lf cealing: %lf\n", duration, d->body.compartments[0].nitrogen, d->depth, da_get_depth_of_ascent_ceiling(&d->body, 0.3));
+		fflush(stdout);
+		usleep(0.005 * 1000000);
+		//sleep(1);
 	}
 }
 
 int main() {
-	struct tissue_model tm;
-	da_init_tissue_model(&tm, 0);
+	struct dive d;
+	init_dive(&d);
+	const char* instructions[5];
+	instructions[0] = "0 d 0";
+	instructions[1] = "60 d 20";
+	instructions[2] = "150 d 0";
+	instructions[3] = "1350 d -10";
+	instructions[4] = "1530 d 0";
 
-	printf("air left: %f\n", da_get_gas_left_in_tank(5.0, 10.0, 200.0, 15.0, FRESH_WATER_DENSITY, 60.0));
+	exec_dive(&d, instructions, sizeof(instructions) / sizeof(const char*));
 
-	//run();
-
-	printf("    0 m: %f\n", da_get_pressure_at_altitude(0.0));
-	printf(" 1000 m: %f\n", da_get_pressure_at_altitude(1000.0));
-	printf("10000 m: %f\n", da_get_pressure_at_altitude(10000.0));
+	init_dive(&d);
+	const double gf = 0.3;
 
 	// Start at surface.
-	double P = da_get_inert_gas_pressure(&tm.compartments[0], 1.0, 2.0, 1.5);
-	tm.compartments[0].nitrogen = P;
-	printf("ceiling: %f\n", da_get_depth_of_ascent_ceiling(&tm.compartments[0], 0.3));
+	for (int i = 0; i < 16; ++i) {
+		double P = da_get_inert_gas_pressure(&d.body.compartments[i], 1.0, 0.68, 2.0, 1.0);
+		d.body.compartments[i].nitrogen = P;
+	}
+	printf("P(0)   : %f\n", d.body.compartments[0].nitrogen);
+	printf("ceil   : %f\n", da_get_depth_of_ascent_ceiling(&d.body, gf));
 
 	// Descend to 30 meters.
-	P = da_get_inert_gas_pressure(&tm.compartments[0], 4.0, 0.0, 20.0);
-	tm.compartments[0].nitrogen = P;
-	printf("ceiling: %f\n", da_get_depth_of_ascent_ceiling(&tm.compartments[0], 0.3));
+	for (int i = 0; i < 16; ++i) {
+		double P = da_get_inert_gas_pressure(&d.body.compartments[i], 4.0, 0.68, 0.0, 20.0);
+		d.body.compartments[i].nitrogen = P;
+	}
+	printf("P(0)   : %f\n", d.body.compartments[0].nitrogen);
+	printf("ceil   : %f\n", da_get_depth_of_ascent_ceiling(&d.body, gf));
 
 	// Ascend to 10 meters.
-	P = da_get_inert_gas_pressure(&tm.compartments[0], 4.0, -1.0, 2.0);
-	tm.compartments[0].nitrogen = P;
-	printf("P: %f\n", P);
-	printf("ceiling: %f\n", da_get_depth_of_ascent_ceiling(&tm.compartments[0], 0.3));
-
-	printf("depth: %f\n", da_get_depth_at_pressure(da_get_depth_of_ascent_ceiling(&tm.compartments[0], 0.3), 998.0));
-	printf("depth: %f\n", da_get_depth_at_pressure(2.0, 998.0));
-	printf("press: %f\n", da_get_pressure_at_depth(10.0, 998.0));
+	for (int i = 0; i < 16; ++i) {
+		double P = da_get_inert_gas_pressure(&d.body.compartments[i], 4.0, 0.68, -1.0, 2.0);
+		d.body.compartments[i].nitrogen = P;
+	}
+	printf("P(0)   : %f\n", d.body.compartments[0].nitrogen);
+	printf("ceil   : %f\n", da_get_depth_of_ascent_ceiling(&d.body, gf));
 
 	return 0;
 }
