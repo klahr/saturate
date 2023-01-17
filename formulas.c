@@ -6,10 +6,10 @@
  * Author: Joachim Klahr <joachim@unix-like.se>
  */
 
-#include <formulas.h>
-#include <tissue.h>
-#include <tissue_model.h>
-#include <constants.h>
+#include "formulas.h"
+#include "tissue.h"
+#include "tissue_model.h"
+#include "constants.h"
 
 #include <math.h>
 
