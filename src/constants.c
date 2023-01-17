@@ -6,7 +6,7 @@
  * Author: Joachim Klahr <joachim@unix-like.se>
  */
 
-#include "constants.h"
+#include <libda/constants.h>
 
 const double EULERS_NUMBER = 2.718281828459;
 const double FRESH_WATER_DENSITY = 1000.0;

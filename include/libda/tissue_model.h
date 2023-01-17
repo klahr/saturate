@@ -9,7 +9,7 @@
 #ifndef __DA_TISSUE_MODEL_H__
 #define __DA_TISSUE_MODEL_H__
 
-#include "tissue.h"
+#include <libda/tissue.h>
 
 struct tissue_model
 {

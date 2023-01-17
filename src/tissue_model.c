@@ -6,9 +6,9 @@
  * Author: Joachim Klahr <joachim@unix-like.se>
  */
 
-#include "tissue_model.h"
-#include "constants.h"
-#include "formulas.h"
+#include <libda/tissue_model.h>
+#include <libda/constants.h>
+#include <libda/formulas.h>
 
 void da_init_tissue_model(struct tissue_model* tm, double height_above_sea_level) {
 	const double ATM = da_get_pressure_at_altitude(height_above_sea_level);
