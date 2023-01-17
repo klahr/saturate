@@ -1,5 +1,12 @@
-cmake_minimum_required (VERSION 2.6)
-project (da C)
+cmake_minimum_required (VERSION 3.15)
+project (da
+  VERSION
+    0.1.0
+  DESCRIPTION
+    "Diving algorithm"
+  LANGUAGES
+    C
+)
 
 add_library(${PROJECT_NAME} STATIC
   src/constants.c
