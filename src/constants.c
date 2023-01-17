@@ -1,3 +1,11 @@
+/* SPDX-License-Identifier: MIT */
+/*
+ * Diving Algorithm.
+ *
+ * Copyright (C) 2023, Joachim Klahr.
+ * Author: Joachim Klahr <joachim@unix-like.se>
+ */
+
 #include <constants.h>
 
 const double EULERS_NUMBER = 2.718281828459;

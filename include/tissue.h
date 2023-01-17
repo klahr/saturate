@@ -1,3 +1,11 @@
+/* SPDX-License-Identifier: MIT */
+/*
+ * Diving Algorithm.
+ *
+ * Copyright (C) 2023, Joachim Klahr.
+ * Author: Joachim Klahr <joachim@unix-like.se>
+ */
+
 #ifndef __DA_TISSUE_H__
 #define __DA_TISSUE_H__
 
