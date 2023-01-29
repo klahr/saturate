@@ -9,6 +9,10 @@
 #ifndef __DA_TISSUE_H__
 #define __DA_TISSUE_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct tissue
 {
 	double nitrogen;
@@ -20,5 +24,9 @@ struct tissue
 	double helium_a;
 	double helium_b;
 };
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

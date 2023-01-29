@@ -11,11 +11,19 @@
 
 #include <libda/tissue.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct tissue_model
 {
 	struct tissue compartments[16];
 };
 
 void da_init_tissue_model(struct tissue_model* tm, double height_above_sea_level);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

@@ -9,6 +9,10 @@
 #ifndef __DA_FORMULAS_H__
 #define __DA_FORMULAS_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 struct tissue;
 struct tissue_model;
 
@@ -53,5 +57,9 @@ double da_get_gas_pressure_left_in_tank(double depth, double tank_size, double t
  * Returns the depth (m) of the first decompression stop that must be stopped at (..., 12, 9, 6, 3).
  */
 double da_get_first_decompression_stop_depth(struct tissue_model* tm, double gradient_factor);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
