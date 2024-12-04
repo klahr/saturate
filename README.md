@@ -1,5 +1,30 @@
-# Diving Algorithm
+# Saturate
 
-This is a Bühlmann decompression algorithm implementation.
+## Table of Contents
+- [Description](#description)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Maintainers](#maintainers)
+- [Contributing](#contributing)
 
-> **_NOTE:_** NOT tested and NOT intended to be used for real SCUBA diving planning.
+## Description
+Saturate is an implementation of the Bühlmann decompression model.
+
+## Installation
+```yaml
+$ git clone https://git.sr.ht:~/klahr/saturate
+$ mkdir -p saturate/build
+$ cd saturate/build
+$ cmke ..
+$ make
+$ sudo make install
+```
+
+## Usage
+Todo.
+
+## Maintainers
+[~klahr](https://sr.ht/~klahr)
+
+## Contributing
+We enthusiastically encourage and welcome contributions.
