@@ -1,17 +1,17 @@
 /* SPDX-License-Identifier: MIT */
 /*
- * Diving Algorithm.
+ * Saturate
  *
- * Copyright (C) 2023, Joachim Klahr.
- * Author: Joachim Klahr <joachim@unix-like.se>
+ * Copyright (C) 2024, Joachim Klahr.
+ * Author: Joachim Klahr <joachim@r8.rs>
  */
 
-#include <libda/tissue_model.h>
-#include <libda/constants.h>
-#include <libda/formulas.h>
+#include <saturate/tissue_model.h>
+#include <saturate/constants.h>
+#include <saturate/formulas.h>
 
-void da_init_tissue_model(struct tissue_model* tm, double height_above_sea_level) {
-	const double ATM = da_get_pressure_at_altitude(height_above_sea_level);
+void Saturate_InitTissueModel(struct tissue_model* tm, double height_above_sea_level) {
+	const double ATM = Saturate_GetPressureAtAltitude(height_above_sea_level);
 
 	const double nitrogen_half_times[] = {
 		5.0, 8.0, 12.5, 18.5, 27.0, 38.3, 54.3, 77.0, 109.0,

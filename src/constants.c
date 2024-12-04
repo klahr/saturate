@@ -1,12 +1,12 @@
 /* SPDX-License-Identifier: MIT */
 /*
- * Diving Algorithm.
+ * Saturate
  *
- * Copyright (C) 2023, Joachim Klahr.
- * Author: Joachim Klahr <joachim@unix-like.se>
+ * Copyright (C) 2024, Joachim Klahr.
+ * Author: Joachim Klahr <joachim@r8.rs>
  */
 
-#include <libda/constants.h>
+#include <saturate/constants.h>
 
 const double EULERS_NUMBER = 2.718281828459;
 const double FRESH_WATER_DENSITY = 1000.0;

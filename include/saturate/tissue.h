@@ -1,13 +1,13 @@
 /* SPDX-License-Identifier: MIT */
 /*
- * Diving Algorithm.
+ * Saturate
  *
- * Copyright (C) 2023, Joachim Klahr.
- * Author: Joachim Klahr <joachim@unix-like.se>
+ * Copyright (C) 2024, Joachim Klahr.
+ * Author: Joachim Klahr <joachim@r8.rs>
  */
 
-#ifndef __DA_TISSUE_H__
-#define __DA_TISSUE_H__
+#ifndef __SATURATE_TISSUE_H__
+#define __SATURATE_TISSUE_H__
 
 #ifdef __cplusplus
 extern "C" {

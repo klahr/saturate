@@ -1,13 +1,13 @@
 /* SPDX-License-Identifier: MIT */
 /*
- * Diving Algorithm.
+ * Saturate
  *
- * Copyright (C) 2023, Joachim Klahr.
- * Author: Joachim Klahr <joachim@unix-like.se>
+ * Copyright (C) 2024, Joachim Klahr.
+ * Author: Joachim Klahr <joachim@r8.rs>
  */
 
-#ifndef __DA_CONSTANTS_H__
-#define __DA_CONSTANTS_H__
+#ifndef __SATURATE_CONSTANTS_H__
+#define __SATURATE_CONSTANTS_H__
 
 extern const double EULERS_NUMBER;
 extern const double FRESH_WATER_DENSITY;

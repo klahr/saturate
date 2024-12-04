@@ -1,5 +1,5 @@
 cmake_minimum_required (VERSION 3.15)
-project (da
+project (saturate
   VERSION
     0.1.1
   DESCRIPTION
@@ -22,7 +22,7 @@ include_directories(
   include
 )
 
-install(DIRECTORY include/libda/ DESTINATION ${CMAKE_INSTALL_PREFIX}/include/libda FILES_MATCHING PATTERN "*.h")
+install(DIRECTORY include/libsaturate/ DESTINATION ${CMAKE_INSTALL_PREFIX}/include/libsaturate FILES_MATCHING PATTERN "*.h")
 install(TARGETS ${PROJECT_NAME} LIBRARY DESTINATION ${CMAKE_INSTALL_PREFIX}/lib PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_PREFIX}/include)
 
-add_custom_target(uninstall COMMAND rm -rf ${CMAKE_INSTALL_PREFIX}/include/libda; rm -rf ${CMAKE_INSTALL_PREFIX}/lib/libda*)
+add_custom_target(uninstall COMMAND rm -rf ${CMAKE_INSTALL_PREFIX}/include/libsaturate; rm -rf ${CMAKE_INSTALL_PREFIX}/lib/libsaturate*)
