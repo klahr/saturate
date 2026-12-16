@@ -12,7 +12,7 @@ Saturate is an implementation of the Bühlmann decompression model.
 
 ## Installation
 ```yaml
-$ git clone https://git.sr.ht:~/klahr/saturate
+$ git clone https://github.com/klahr/saturate
 $ mkdir -p saturate/build
 $ cd saturate/build
 $ cmke ..
@@ -24,7 +24,7 @@ $ sudo make install
 Todo.
 
 ## Maintainers
-[~klahr](https://sr.ht/~klahr)
+[~klahr](https://github.com/klahr)
 
 ## Contributing
 We enthusiastically encourage and welcome contributions.
